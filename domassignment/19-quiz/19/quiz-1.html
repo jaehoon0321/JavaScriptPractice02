@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>연습문제 1</title>
+	<style>
+		ul{
+		/* 순서없는 목록  Undered List(순서없는 목록) */
+			list-style: none; 
+			/* 항목 앞에 붙는 기호 제거를 해줌 */
+			
+		}
+		/* List item (목록 항목) */
+		li {
+			font-size:20px; 
+			/* 글자 크기를 20으로  */
+			line-height: 35px;
+			/* 줄 간격을 35로 지정 */
+		}
+		.check {	
+			/* check 클래스로 이름 지정.		 */
+			color:#ccc;
+			/* 색상은 밝은 회색으로 지정 */
+			
+			font-size:20px;
+			/* 글자크기 20으로 지정 */
+			margin-right:25px;
+			/* 오른쪽 여백은 25로 지정 */
+		}
+		.check:hover {
+			/* css문법 hover (가상클래스) 사용자가 마우스를 올리는 행위를 했을대 스타일을 적용하는 것. */
+			color:#222;
+		}
+	</style>
+</head>
+
+	<h1>할 일 목록</h1>
+	<ul>
+		<!-- 부모는 자식을 품고 있는 바깥족 태그 ,자식은 부모 태그 안쪽에 포함된 태그 -->
+		<li><span class="check">&check;</span>할 일 1 </li>
+		<!-- span을 감싸고 있는것은 li -> li는 span의 부모 , li는 ul의 자식 -->
+		<li><span class="check">&check;</span>할 일 2 </li>
+		<li><span class="check">&check;</span>할 일 3 </li>
+		<li><span class="check">&check;</span>할 일 4 </li>
+		<li><span class="check">&check;</span>할 일 5 </li>
+	</ul>
+
+	<script>
+		var checks = document.querySelectorAll(".check");
+		//HTML 문서 내에서 check인걸 찾아 querySelectorAll을 이용해 찾아냄
+		for(var i = 0; i < checks.length; i++) {
+			//for 반복문을 사용해 이벤트 리스너 추가를 해주고 0부터 시작해서  i가 checks 목록의 길이보다 작은 경우에반 반복을 계속해주고 반복이 끝날때마다 1씩 증가
+			checks[i].addEventListener("click", function() {
+				//addEventListner을 이용해 click 이벤트 리스너를 주고 클릭을 했을때 funchtion이 실행됨 
+        		this.style.color = "#ccc";
+				// function 에 해당됨 1. ( 체크 표시)
+				this.parentNode.style.color = "#ccc";
+				//function 에 해당됨 2.부모list 타입 색상..
+				this.parentNode.style.textDecoration="line-through";
+				// li에 취소선 .
+			});
+		}
+	</script>
+</body>
+</html>
